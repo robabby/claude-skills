@@ -1,90 +1,14 @@
 ---
 name: recall
-description: Search Obsidian memories by keyword and concept
+description: Retrieve saved decisions, facts, or lessons from a project's Markdown memory folder. Use when the user asks what was remembered, why a prior choice was made, or where to find the source note.
 ---
 
 # Recall
 
-Search stored memories using keyword/concept matching.
+Use the memory folder specified in the request or named as the Agent Memory Skills folder in the project instructions. Resolve a relative path from the project root. Ask for the missing folder or search topic if either is unclear.
 
-## Workflow
+Search Markdown files recursively in the selected folder, including the `Episodic`, `Semantic`, `Procedural`, and `Strategic` subfolders in existing `Areas/AI/Memory` folders. Keep reads inside the selected folder and skip symlinks within it. Search filenames, note text, and `concepts` when present. Try distinctive terms or close variants if the full phrase gives no useful matches. Respect any type filter or limit the user requests.
 
-1. Parse the search query from $ARGUMENTS
-   - If no arguments provided, ask what to search for
+Read the relevant source notes before answering. Give the answer and the exact file path for each supporting note. Distinguish what the note says from inference, and say when notes disagree or describe different points in time.
 
-2. Determine search strategy:
-   - Content search: Grep for query in memory file content
-   - Concept search: Grep for query in frontmatter concepts
-   - Type filter: Optionally narrow to specific memory type folder
-
-3. Execute searches in `<vault>/Areas/AI/Memory`:
-
-   ```
-   # Content search
-   Grep pattern="$QUERY" path="<vault>/Areas/AI/Memory" glob="*.md"
-
-   # Concept search (frontmatter)
-   Grep pattern="concepts:.*$QUERY" path="<vault>/Areas/AI/Memory" glob="*.md"
-
-   # Type-filtered (if specified)
-   Grep pattern="$QUERY" path="<vault>/Areas/AI/Memory/Strategic" glob="*.md"
-   ```
-
-4. Read the matching files (up to limit, default 10)
-
-5. Sort by importance if multiple results
-
-6. Present findings:
-   - "Found X memories about [topic]..."
-   - Summarize top 2-3 findings
-   - Note memory types and importance
-   - Mention if more results available
-
-## Search Parameters
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| Query | required | Search terms |
-| Limit | 10 | Max results to read |
-| Type | all | Filter: episodic/semantic/procedural/strategic |
-
-## Search Patterns
-
-```bash
-# General content search
-Grep pattern="metatron" path="<vault>/Areas/AI/Memory" glob="*.md"
-
-# Concept frontmatter search
-Grep pattern="concepts:.*interview" path="<vault>/Areas/AI/Memory" glob="*.md"
-
-# Type-filtered search
-Grep pattern="deploy" path="<vault>/Areas/AI/Memory/Procedural" glob="*.md"
-
-# High importance only
-Grep pattern="importance: 0\\.[89]" path="<vault>/Areas/AI/Memory" glob="*.md"
-
-# Recent memories (Glob sorts by mtime)
-Glob pattern="Areas/AI/Memory/**/*.md" path="<vault>"
-```
-
-## Examples
-
-User: `/recall hexis integration`
--> Search content and concepts for "hexis" and "integration"
--> Present matching memories with type and importance
-
-User: `/recall deployment procedural`
--> Search in Areas/AI/Memory/Procedural/ for "deployment"
--> Focus on how-to memories
-
-User: `/recall`
--> Ask: "What would you like to search for?"
-
-## Response Format
-
-Present findings conversationally:
-- "Found X memories about [topic]..."
-- Summarize the most relevant 2-3 findings
-- Note memory types and importance levels
-- Mention if there are more results available
-- Offer to read specific memories in full if needed
+If a successful search finds no relevant notes, report the topic and folder searched. If access failed, name the affected path and what you could verify. Keep the folder read-only.
