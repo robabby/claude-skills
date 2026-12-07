@@ -1,189 +1,38 @@
-# Installation Guide
+# Installation
 
-## Prerequisites
+Download this repository using the **Code** menu on GitHub or clone it with Git. The skills use the [Agent Skills format](https://agentskills.io/specification).
 
-Before installing these skills, ensure you have:
+## Codex CLI
 
-1. **Claude Code CLI** installed and working
-2. **Obsidian** installed with a vault set up
-3. **Obsidian MCP Server** configured for Claude Code
+From the project where you want the skills to run, copy the three folders into `.agents/skills/`. Replace the sample checkout path below with the location you downloaded. Review any existing skills with the same names before copying.
 
-## Step 1: Install Obsidian MCP Server
-
-The skills require the Obsidian MCP server to read and write to your vault.
-
-1. Install the MCP server following the official guide:
-   - [mcp-obsidian on GitHub](https://github.com/smithery-ai/mcp-obsidian)
-
-2. Configure it in your Claude Code MCP settings (`~/.claude/mcp.json` or similar):
-   ```json
-   {
-     "mcpServers": {
-       "obsidian": {
-         "command": "npx",
-         "args": ["-y", "mcp-obsidian", "/path/to/your/vault"]
-       }
-     }
-   }
-   ```
-
-3. Verify it works by starting Claude Code and checking for Obsidian tools.
-
-## Step 2: Download the Skills
-
-Clone the repository:
-
-```bash
-git clone https://github.com/robabby/claude-skills.git
-cd claude-skills
+```sh
+skills_checkout=/path/to/downloaded/agent-memory-skills
+mkdir -p .agents/skills memory
+cp -R "$skills_checkout/skills/remember" "$skills_checkout/skills/recall" \
+  "$skills_checkout/skills/pickup" .agents/skills/
 ```
 
-Or download as a ZIP and extract.
+For the new `memory/` folder, add this line to `AGENTS.md` in the project root. Create the file if needed.
 
-## Step 3: Copy Skills to Claude Code
-
-Copy the skills directory contents to your Claude Code skills location:
-
-```bash
-cp -r skills/* ~/.claude/skills/
-```
-
-This creates:
-```
-~/.claude/skills/
-├── hydrate/
-│   └── SKILL.md
-├── remember/
-│   └── SKILL.md
-├── recall/
-│   └── SKILL.md
-├── reflect/
-│   └── SKILL.md
-├── glean/
-│   └── SKILL.md
-└── pickup/
-    └── SKILL.md
-```
-
-## Step 4: Configure Vault Paths
-
-The skills use `<vault>` as a placeholder for your Obsidian vault path.
-
-Edit each SKILL.md file and replace `<vault>` with your actual vault path:
-
-```bash
-# Example: Replace <vault> with /Users/yourname/Documents/MyVault
-sed -i '' 's|<vault>|/Users/yourname/Documents/MyVault|g' ~/.claude/skills/*/SKILL.md
-```
-
-Or edit manually in each file.
-
-## Step 5: Create Vault Structure
-
-Create the expected directory structure in your Obsidian vault:
-
-```bash
-mkdir -p "/path/to/your/vault/Areas/AI/Context"
-mkdir -p "/path/to/your/vault/Areas/AI/Memory/Episodic"
-mkdir -p "/path/to/your/vault/Areas/AI/Memory/Semantic"
-mkdir -p "/path/to/your/vault/Areas/AI/Memory/Procedural"
-mkdir -p "/path/to/your/vault/Areas/AI/Memory/Strategic"
-mkdir -p "/path/to/your/vault/Areas/AI/Collaboration/Sessions"
-```
-
-Create the initial context files:
-
-**Areas/AI/Context/Current State.md:**
 ```markdown
----
-updated: 2024-01-01
----
-
-# Current State
-
-## Situation
-[Your current priorities and context]
-
-## Active Projects
-- [Project 1]
-- [Project 2]
-
-## Blockers
-- None currently
+Use `./memory` as the Agent Memory Skills memory folder, relative to the project root.
 ```
 
-**Areas/AI/Context/Decision Register.md:**
-```markdown
----
-updated: 2024-01-01
----
+For an existing vault, set the folder to its `Areas/AI/Memory` path, such as `/path/to/Your Vault/Areas/AI/Memory`. You can also name a different folder in an individual request. The agent needs permission to read that folder, and `remember` needs permission to create files there. If Codex's sandbox excludes an external folder, launch with `codex --add-dir "/path/to/Your Vault/Areas/AI/Memory"` after choosing to grant access.
 
-# Decision Register
+Start `codex` from the project root. Type `$` or run `/skills` to see the installed skills. Use `$remember` followed by the content to save, `$recall` followed by a topic, and `$pickup` when you want a handoff. If a skill is missing, check for `.agents/skills/<name>/SKILL.md` in the project and restart Codex. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-## Pending Decisions
-- None currently
+Continue with the [worked example](worked-example.md).
 
-## Recent Decisions
-| Date | Decision | Rationale |
-|------|----------|-----------|
-```
+## Claude Code and other hosts
 
-## Step 6: Verify Installation
+For Claude Code, copy the same skill folders into `.claude/skills/` and place the memory-folder instruction in the project's `CLAUDE.md`. Start in that project and use `/remember`, `/recall`, or `/pickup`. [Claude Code skill discovery](https://code.claude.com/docs/en/skills)
 
-1. Start Claude Code:
-   ```bash
-   claude
-   ```
+For another Agent Skills host, use its skill installation location and project instructions, or supply the memory folder with the request. The host needs local file access. The [verification record](verification.md) covers Codex CLI.
 
-2. Test a skill:
-   ```
-   /hydrate
-   ```
+## Optional vault skills
 
-3. You should see Claude acknowledge loading context from your vault.
+Copy the optional skill folders you need to your host's skill directory. For `hydrate`, `reflect`, `glean`, and `link-check`, specify the vault root in a request or add a project instruction such as `Use ./vault as the Agent Memory Skills vault, relative to the project root.` `hydrate`, `reflect`, and `glean` use the [Areas/AI layout](memory-system.md#vault-layout). `link-check` reads wiki-links from local Markdown in any vault layout.
 
-## Troubleshooting
-
-### Skills not appearing
-
-- Ensure skills are in `~/.claude/skills/`
-- Check each skill has a `SKILL.md` file
-- Restart Claude Code
-
-### MCP server errors
-
-- Verify Obsidian MCP server is configured correctly
-- Check the vault path in your MCP config
-- Ensure the vault exists and is readable
-
-### Path errors
-
-- Replace all `<vault>` placeholders with your actual vault path
-- Use absolute paths, not relative paths
-- Ensure paths don't have trailing slashes
-
-## Customization
-
-### Changing the vault structure
-
-If you prefer a different folder structure, edit the paths in each SKILL.md file. The default structure is:
-
-```
-Areas/AI/
-├── Context/          # Living context documents
-├── Memory/           # Classified memories
-│   ├── Episodic/
-│   ├── Semantic/
-│   ├── Procedural/
-│   └── Strategic/
-└── Collaboration/
-    └── Sessions/     # Session logs
-```
-
-### Adding more context sources
-
-Edit `hydrate/SKILL.md` to include additional files Claude should read at session start.
-
-### Adjusting memory classification
-
-Edit `remember/SKILL.md` and `reflect/SKILL.md` to change how memories are classified or where they're stored.
+`vault-status` needs an Obsidian MCP server pointed at the intended vault. See its [tool requirements](skills/vault-status.md) before installing it.

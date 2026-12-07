@@ -1,64 +1,11 @@
-# Claude Skills Repository
+# Agent Memory Skills
 
-This repository contains custom Claude Code skills for cross-session memory and vault maintenance using Obsidian.
+This repository contains Agent Skills for saving Markdown memories, retrieving source notes, handing off work, and maintaining an Obsidian vault.
 
-## Repository Structure
+- `skills/<name>/SKILL.md` contains the agent instructions in the standard Agent Skills format.
+- `docs/skills/` contains the usage guides.
+- `docs/installation.md` contains host-specific discovery and invocation instructions.
 
-- `skills/` - The actual skill definitions (SKILL.md files)
-- `docs/` - User-facing documentation
-- `README.md` - Public readme for GitHub
+The core skills (`remember`, `recall`, and `pickup`) use the Markdown memory folder selected by the user, which can be an existing `Areas/AI/Memory` directory. The optional vault skills use the vault root or a configured Obsidian MCP connection. See [the memory format](docs/memory-system.md) for the note and vault layouts.
 
-## Skills
-
-| Skill | Purpose |
-|-------|---------|
-| hydrate | Load context from Obsidian at session start |
-| remember | Store a memory for cross-session persistence |
-| recall | Search memories by keyword and concept |
-| reflect | End-of-session reflection and memory consolidation |
-| glean | Surface emergent patterns and insights |
-| pickup | Generate context handoff prompt before clearing sessions |
-| vault-status | Show vault overview, structure, and recent activity |
-| link-check | Find broken wiki-links and orphaned notes |
-
-## Conventions
-
-### Skill File Format
-
-Each skill lives in `skills/{name}/SKILL.md` with YAML frontmatter:
-
-```yaml
----
-name: skill-name
-description: One-line description for skill discovery
----
-```
-
-### Vault Path Placeholder
-
-Skills use `<vault>` as a placeholder for the user's Obsidian vault path. Users replace this during installation.
-
-### Memory Structure
-
-Skills expect this Obsidian vault structure:
-```
-Areas/AI/
-├── Context/
-│   ├── Current State.md
-│   └── Decision Register.md
-├── Memory/
-│   ├── Episodic/
-│   ├── Semantic/
-│   ├── Procedural/
-│   └── Strategic/
-└── Collaboration/
-    └── Sessions/
-```
-
-## Development
-
-When modifying skills:
-1. Edit the SKILL.md file in `skills/{name}/`
-2. Update corresponding docs in `docs/skills/{name}.md` if behavior changes
-3. Update `docs/memory-system.md` if the architecture changes
-4. Update README.md if adding/removing skills or changing installation
+When changing a skill, keep its guide and any affected setup steps aligned. Use the [worked example](docs/worked-example.md) and [verification record](docs/verification.md) to check the core workflow.

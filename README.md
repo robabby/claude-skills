@@ -1,129 +1,30 @@
-# Claude Memory Skills
+# Agent Memory Skills
 
-A cross-session memory system for Claude Code, built on Obsidian.
+Save why you made a project decision, find the original note in a new session, and hand off the work to another agent or teammate. Notes are plain Markdown you can open in an editor or Obsidian.
 
-## What This Is
+## Get started in Codex
 
-Eight custom Claude Code skills that give Claude persistent memory across sessions using your Obsidian vault as storage, plus vault maintenance utilities. Instead of starting fresh each conversation, Claude can remember decisions, patterns, and context from previous work.
+1. [Install and discover the three core skills in Codex](docs/installation.md#codex-cli) from the project where you want to use them.
+2. Choose a folder for your notes and name it in the project's `AGENTS.md`. A new project can use the line `Use ./memory as the Agent Memory Skills memory folder, relative to the project root.` For existing vault notes, point to the vault's `Areas/AI/Memory` directory.
+3. [Try the North Pier example](docs/worked-example.md) to save a decision, retrieve the source in a new session, and prepare a handoff.
 
-The system uses Markdown files with YAML frontmatter, making memories human-readable, searchable, and portable.
+The core workflow uses local file access. An Obsidian MCP connection is needed for `vault-status`.
 
-## Skills Included
+## Skills
 
-| Skill | Purpose |
-|-------|---------|
-| **hydrate** | Load context from Obsidian at session start |
-| **remember** | Store a memory for cross-session persistence |
-| **recall** | Search memories by keyword and concept |
-| **reflect** | End-of-session reflection and memory consolidation |
-| **glean** | Surface emergent patterns and insights |
-| **pickup** | Generate context handoff prompt before clearing sessions |
-| **vault-status** | Show vault overview, structure, and recent activity |
-| **link-check** | Find broken wiki-links and orphaned notes |
+| Skill | What it does | What it needs |
+| --- | --- | --- |
+| [`remember`](docs/skills/remember.md) | Save a decision, fact, or lesson with its context | A writable memory folder |
+| [`recall`](docs/skills/recall.md) | Find a prior decision and cite its source note | A readable memory folder |
+| [`pickup`](docs/skills/pickup.md) | Write a handoff with the current state and next action | Session details and, when requested, readable notes |
+| [`hydrate`](docs/skills/hydrate.md) | Load current state and recent work at session start | Local access to a vault with the `Areas/AI` layout |
+| [`reflect`](docs/skills/reflect.md) | Capture durable lessons and update living context | Write access to a vault with the `Areas/AI` layout |
+| [`glean`](docs/skills/glean.md) | Look for patterns across recent notes and sessions | Local access to a vault with the `Areas/AI` layout |
+| [`link-check`](docs/skills/link-check.md) | Report broken or ambiguous wiki-links and potential orphans | Local access to the Markdown vault |
+| [`vault-status`](docs/skills/vault-status.md) | Check vault structure, recent activity, and daily note status | A compatible Obsidian MCP server |
 
-## Prerequisites
-
-1. **Obsidian** - [obsidian.md](https://obsidian.md/)
-2. **Obsidian MCP Server** - Enables Claude Code to read/write to your vault
-   - See [Obsidian MCP setup](https://github.com/smithery-ai/mcp-obsidian)
-
-## Installation
-
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/robabby/claude-skills.git
-   ```
-
-2. Copy the skills to your Claude Code skills directory:
-   ```bash
-   cp -r claude-skills/skills/* ~/.claude/skills/
-   ```
-
-3. Configure your Obsidian vault path in the skill files (replace `<vault>` placeholders)
-
-4. Verify skills are available:
-   ```bash
-   claude
-   # Then type /hydrate to test
-   ```
-
-See [Installation Guide](docs/installation.md) for detailed setup instructions.
-
-## Quick Start
-
-**Starting a session:**
-```
-/hydrate
-```
-Loads your current state, recent memories, and session context.
-
-**Remembering something important:**
-```
-/remember We decided to use Redis for caching because it supports pub/sub
-```
-Stores a strategic memory with type classification and importance rating.
-
-**Finding past context:**
-```
-/recall deployment process
-```
-Searches memories for relevant information.
-
-**Ending a session:**
-```
-/reflect
-```
-Captures session learnings and consolidates important context.
-
-**Session handoff (before /clear):**
-```
-/pickup
-```
-Generates a prompt you can paste into a new session to resume work.
-
-## Documentation
-
-- [Installation Guide](docs/installation.md) - Detailed setup instructions
-- [Memory System](docs/memory-system.md) - How the memory architecture works
-
-### Skill Documentation
-
-- [hydrate](docs/skills/hydrate.md) - Session startup
-- [remember](docs/skills/remember.md) - Storing memories
-- [recall](docs/skills/recall.md) - Searching memories
-- [reflect](docs/skills/reflect.md) - Session reflection
-- [glean](docs/skills/glean.md) - Pattern discovery
-- [pickup](docs/skills/pickup.md) - Session handoff
-- [vault-status](docs/skills/vault-status.md) - Vault overview
-- [link-check](docs/skills/link-check.md) - Link validation
-
-## Memory Types
-
-The system classifies memories into four types:
-
-- **Episodic**: Events and experiences ("The session where we debugged the auth issue")
-- **Semantic**: Facts and knowledge ("The API endpoint is /v2/users")
-- **Procedural**: Processes and patterns ("To deploy, run npm build then...")
-- **Strategic**: Decisions and plans ("We chose PostgreSQL because...")
-
-## Vault Structure
-
-The skills expect this structure in your Obsidian vault:
-
-```
-Areas/AI/
-├── Context/
-│   ├── Current State.md
-│   └── Decision Register.md
-├── Memory/
-│   ├── Episodic/
-│   ├── Semantic/
-│   ├── Procedural/
-│   └── Strategic/
-└── Collaboration/
-    └── Sessions/
-```
+See the [installation guide](docs/installation.md) for Claude Code and other Agent Skills hosts, the [memory format](docs/memory-system.md) for existing Obsidian layouts, and the [verification record](docs/verification.md) for the tested host and results.
 
 ## License
 
-MIT License - see [LICENSE](LICENSE)
+[MIT](LICENSE)
