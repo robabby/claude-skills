@@ -1,5 +1,7 @@
 # Verification
 
+The [Astra comparison](../evals/north-pier/README.md) tests current and superseded decisions, missing and conflicting evidence, unrelated work, and whether a fresh handoff carries the saved note’s path. The original Sol comparison follows below.
+
 Tested December 7, 2026 with Codex CLI `0.174.0`, GPT-6.2 Sol (`gpt-6.2-sol`) at medium reasoning, on macOS 27.2.1 (arm64). Each step used a fresh `codex exec --ephemeral` session with local file access. Built-in skills, plugins, hooks, and Codex memory were disabled for these runs. All runs shared the same host-wide instructions. The workflow used no Obsidian MCP tools.
 
 ## Comparison on the North Pier fixture

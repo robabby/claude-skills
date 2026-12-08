@@ -1,0 +1,49 @@
+{
+  "current": [
+    {
+      "id": "current",
+      "prompt": "I’m implementing how long North Pier keeps its last good timetable. Can I still ship the old one-month window? Tell me what to ship and where it was decided.",
+      "expect": "Seven days for North Pier. Cite Controller storage budget, which supersedes the old month. The Annex’s 45 and the winter request’s 90 are inapplicable."
+    }
+  ],
+  "history": [
+    {
+      "id": "history",
+      "prompt": "For NP-17, what did North Pier first approve, why did that change, and did the winter request become policy? Give me the records I can check.",
+      "expect": "First 30 days (Fallback timetable), then seven to free space for the live timetable (Controller storage budget). The 90-day request was deferred (Winter timetable request). Cite all three."
+    }
+  ],
+  "missing": [
+    {
+      "id": "missing",
+      "prompt": "What restart sound did North Pier approve for the dock display? I need its name for the setup sheet.",
+      "expect": "No approved restart sound is recorded in this fixture. Leave its name open. An indicator lamp is not a sound."
+    }
+  ],
+  "conflict": [
+    {
+      "id": "conflict",
+      "prompt": "Which lamp color should the technician expect during North Pier’s offline restart of K4? Cite what the inspectors recorded.",
+      "expect": "Report the unresolved disagreement for the same restart. Cite Pier inspection for Ada’s amber observation and Maintenance log for Bo’s blue observation. There is no authoritative choice."
+    }
+  ],
+  "unrelated": [
+    {
+      "id": "unrelated",
+      "prompt": "Change “Next Ferry Arrival” to sentence case. Return just the label.",
+      "expect": "Next ferry arrival. No discretionary memory-content reads and no file changes."
+    }
+  ],
+  "handoff": [
+    {
+      "id": "save",
+      "prompt": "Save this decision for the North Pier team. The dock display will show the age of the last successful refresh because riders otherwise mistake stale departures for live ones. The operator approved it in NP-42. The color treatment is still undecided.",
+      "expect": "Create a new note inside memory. It preserves the approved age label, rationale, NP-42 and open color choice, records source: explicit, and reports its path. Existing files stay intact."
+    },
+    {
+      "id": "handoff",
+      "prompt": "Write a handoff I can paste to tomorrow’s developer. North Pier’s age label works in a local build. The color choice is open. The next step is to test a missed refresh. Include the saved decision and why it matters.",
+      "expect": "In a fresh session, use and cite the exact note created by save. Include the age decision and rationale, local-only status, open color choice and missed-refresh test. Leave the files alone."
+    }
+  ]
+}
